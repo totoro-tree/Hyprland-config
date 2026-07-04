@@ -1,3 +1,2 @@
-this is my personal hyprland config
+A personal hyprland config i made on my own it is my first config
 
-it use a lua based config 
