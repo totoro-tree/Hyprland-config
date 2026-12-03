@@ -10,11 +10,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	match = { class = "kitty", title = ".*nvim.*" },
-	opacity = "1.0 override 1.0 override 1.0 override",
-})
-
-hl.window_rule({
 	match = { class = "Spotify" },
 	opacity = "0.75 override 0.75 override 0.9 override",
 })
@@ -39,6 +34,7 @@ local full_opacity = {
 	"resolve",
 	"Ryujinx",
 	"org.quickshell",
+	"eden",
 }
 
 for _, app in ipairs(full_opacity) do
@@ -47,44 +43,3 @@ for _, app in ipairs(full_opacity) do
 		opacity = "1.0 override 1.0 override 1.0 override",
 	})
 end
-
--- Floating windows
-hl.window_rule({
-	match = { class = "com.github.hluk.copyq" },
-	float = true,
-	size = "622 652",
-})
-
-hl.window_rule({
-	match = { class = "com.interversehq.qView" },
-	float = true,
-})
-
-hl.window_rule({
-	match = { class = "com.saivert.pwvucontrol" },
-	float = true,
-	size = "622 652",
-})
-
-hl.window_rule({
-	match = { class = "org.nmrs.ui" },
-	float = true,
-	size = "622 652",
-})
-
-hl.window_rule({
-	match = { class = "blueman-manager" },
-	float = true,
-	size = "622 652",
-})
-
-hl.window_rule({
-	match = { title = ".*rename.*" },
-	float = true,
-})
-
-hl.window_rule({
-	match = { class = "clipse" },
-	float = true,
-	size = "622 652",
-})

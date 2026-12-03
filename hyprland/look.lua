@@ -25,9 +25,17 @@ hl.config({
 		blur = {
 			enabled = true,
 			size = 2,
-			passes = 3,
-			vibrancy = 0.1696,
+			passes = 2,
+			vibrancy = 0.2,
+			variant = "drops", -- options are : kawase acrylic aurora drops fluid_jar frost haze heat_shimmer prism  ripple water
 		},
+		wobble = {
+      		enabled = true,
+			stiffness = 180,
+    	    damping = 22,
+     	    mass = 3.0,
+      	    mesh = 16,
+    	},
 	},
 	-- https://wiki.hypr.land/Configuring/Variables/#animations
 	animations = {
@@ -37,7 +45,7 @@ hl.config({
 		new_status = "master",
 	},
 	misc = {
-		force_default_wallpaper = 0, -- Set to 0 or 1 to disable the anime mascot wallpapers
+		force_default_wallpaper = 2, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = false, -- If true disables the random hyprland logo / anime girl background. :(
 	},
 })
