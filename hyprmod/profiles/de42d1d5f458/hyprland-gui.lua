@@ -4,6 +4,14 @@
 hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("XCURSOR_SIZE", "24")
 
+-- Settings
+hl.config({
+    cursor = {
+        hide_on_key_press = true,
+        no_hardware_cursors = 0,
+    },
+})
+
 -- Bezier curves
 hl.curve("customPopinCurve", { type = "bezier", points = { {0.0, 0.49}, {0.08, 1.03} } })
 hl.curve("ease1", { type = "bezier", points = { {0.8, 0.21}, {0.495, 0.652} } })
