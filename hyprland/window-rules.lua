@@ -35,6 +35,7 @@ local full_opacity = {
 	"Ryujinx",
 	"org.quickshell",
 	"eden",
+	"brave-browser",
 }
 
 for _, app in ipairs(full_opacity) do

@@ -8,6 +8,13 @@ return function(vars)
 
 	local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
+	hl.config({
+    input = {
+        kb_options = "caps:escape,fkeys:basic_13-24",
+    },
+	})
+
+
 	hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("rofimoji"))
 	hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(vars.terminal))
 	hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -95,21 +102,34 @@ return function(vars)
 		hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
 		{ locked = true, repeating = true }
 	)
+		-- External monitor brightness (syncs Display 1 & Display 2)
 	hl.bind(
 		"XF86MonBrightnessUp",
-		hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),
-		{ locked = true, repeating = true }
+		hl.dsp.exec_cmd("ddcutil -d 1 setvcp 10 + 10 & ddcutil -d 2 setvcp 10 + 10"),
+		{ locked = true }
 	)
 	hl.bind(
 		"XF86MonBrightnessDown",
-		hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
-		{ locked = true, repeating = true }
+		hl.dsp.exec_cmd("ddcutil -d 1 setvcp 10 - 10 & ddcutil -d 2 setvcp 10 - 10"),
+		{ locked = true }
 	)
+
+
 
 	-- Requires playerctl
 	hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 	hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 	hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 	hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+	--Mute Mic in discord
+	hl.bind("F21", hl.dsp.send_shortcut({
+    mods = "CTRL + SHIFT",
+    key = "M",
+    window = "class:discord"
+	}))
+
+	--Push to talk
+	hl.bind("F20", hl.dsp.global("discord:discord-push-to-talk"))
 
 end
